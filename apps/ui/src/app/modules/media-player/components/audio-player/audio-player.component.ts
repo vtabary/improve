@@ -21,6 +21,7 @@ export interface IAudio {
   templateUrl: './audio-player.component.html',
   styleUrls: ['./audio-player.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AudioPlayerComponent implements OnChanges {
   @Input()

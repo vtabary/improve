@@ -11,5 +11,6 @@ import { ITEMS_SERVICE, USED_SERVICE } from '../../../shared/public-api';
     { provide: ITEMS_SERVICE, useExisting: ThemesService },
     { provide: USED_SERVICE, useExisting: UsedThemesService },
   ],
+  standalone: false,
 })
 export class RandomComponent {}

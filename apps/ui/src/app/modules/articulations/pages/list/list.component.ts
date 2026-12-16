@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import {
   ArticulationsService,
   CurrentClassService,
@@ -10,8 +15,14 @@ import {
   selector: 'improve-articulations-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ListComponent implements OnInit {
+  private articulations = inject(ArticulationsService);
+  private usedArticulations = inject(UsedArticulationsService);
+  private currentClass = inject(CurrentClassService);
+
   /**
    * @internal
    */
@@ -20,12 +31,6 @@ export class ListComponent implements OnInit {
    * @internal
    */
   public used: number[] = [];
-
-  constructor(
-    private articulations: ArticulationsService,
-    private usedArticulations: UsedArticulationsService,
-    private currentClass: CurrentClassService
-  ) {}
 
   public ngOnInit(): void {
     this.list = this.articulations.list();

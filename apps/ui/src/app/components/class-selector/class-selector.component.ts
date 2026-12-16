@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import {
   ClassesService,
@@ -9,8 +9,12 @@ import {
   selector: 'improve-class-selector',
   templateUrl: './class-selector.component.html',
   styleUrls: ['./class-selector.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ClassSelectorComponent {
+  private currentClassService = inject(CurrentClassService);
+
   /**
    * @internal
    */
@@ -26,10 +30,10 @@ export class ClassSelectorComponent {
    */
   public currentClass?: string;
 
-  constructor(
-    classDb: ClassesService,
-    private currentClassService: CurrentClassService
-  ) {
+  constructor() {
+    const classDb = inject(ClassesService);
+    const currentClassService = this.currentClassService;
+
     this.classes = classDb.list();
     this.currentClass = currentClassService.get();
   }

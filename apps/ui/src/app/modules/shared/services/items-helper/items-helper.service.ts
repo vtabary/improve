@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 
 export interface IItemsService<T> {
   list: () => T[];
@@ -17,15 +17,12 @@ export const USED_SERVICE = new InjectionToken<IUsedService>('used-service');
 
 @Injectable()
 export class ItemsHelperService<T = unknown> {
-  private unusedIndexes: Record<string, number[]> = {};
+  private items = inject<IItemsService<T>>(ITEMS_SERVICE);
+  private used = inject<IUsedService | undefined>(USED_SERVICE, {
+    optional: true,
+  });
 
-  constructor(
-    @Inject(ITEMS_SERVICE)
-    private items: IItemsService<T>,
-    @Optional()
-    @Inject(USED_SERVICE)
-    private used: IUsedService | undefined
-  ) {}
+  private unusedIndexes: Record<string, number[]> = {};
 
   public random(currentClass: string): { item: T; index: number } {
     const index = this.randomIndex(currentClass);

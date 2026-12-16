@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   CurrentClassService,
@@ -9,8 +9,12 @@ import {
   selector: 'improve-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class ListComponent {
+  private currentClass = inject(CurrentClassService);
+
   /**
    * @internal
    */
@@ -20,10 +24,10 @@ export class ListComponent {
    */
   public classList: string[] = [];
 
-  constructor(
-    classes: ClassesService,
-    private currentClass: CurrentClassService
-  ) {
+  constructor() {
+    const classes = inject(ClassesService);
+    const currentClass = this.currentClass;
+
     this.currentClass$ = currentClass.change;
     this.classList = classes.list();
   }

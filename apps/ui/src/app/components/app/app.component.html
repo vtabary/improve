@@ -115,14 +115,12 @@
           (click)="onToggleMobileMenu()"
         >
           <span class="sr-only">Ouvrir le menu principal</span>
-          <improve-feather-icon
-            *ngIf="!menuOpened"
-            icon="menu"
-          ></improve-feather-icon>
-          <improve-feather-icon
-            *ngIf="menuOpened"
-            icon="x"
-          ></improve-feather-icon>
+          @if (!menuOpened) {
+            <improve-feather-icon icon="menu"></improve-feather-icon>
+          }
+          @if (menuOpened) {
+            <improve-feather-icon icon="x"></improve-feather-icon>
+          }
         </button>
       </div>
     </div>

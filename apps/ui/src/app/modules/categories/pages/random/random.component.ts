@@ -11,5 +11,6 @@ import { ItemsHelperService, ITEMS_SERVICE } from '../../../shared/public-api';
     { provide: ITEMS_SERVICE, useExisting: CategoriesService },
     ItemsHelperService,
   ],
+  standalone: false,
 })
 export class RandomComponent {}

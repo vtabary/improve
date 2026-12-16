@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -29,8 +29,13 @@ const labelMustBeUnique = (labels: string[]): ValidatorFn => {
   selector: 'improve-classes-add',
   templateUrl: './add.component.html',
   styleUrls: ['./add.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class AddComponent {
+  private classes = inject(ClassesService);
+  private router = inject(Router);
+
   /**
    * @internal
    */
@@ -41,8 +46,6 @@ export class AddComponent {
       labelMustBeUnique(this.classes.list()),
     ]),
   });
-
-  constructor(private classes: ClassesService, private router: Router) {}
 
   public onSubmit(): void {
     if (!this.form.valid) {

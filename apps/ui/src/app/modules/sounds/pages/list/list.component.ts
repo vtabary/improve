@@ -3,6 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   OnInit,
+  inject,
 } from '@angular/core';
 import { SoundsService, ISound } from '../../../database/public-api';
 import { AudioPlayerComponent, IAudio } from '../../../media-player/public-api';
@@ -12,8 +13,12 @@ import { AudioPlayerComponent, IAudio } from '../../../media-player/public-api';
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ListComponent implements OnInit {
+  private sounds = inject(SoundsService);
+  private cdr = inject(ChangeDetectorRef);
+
   /**
    * @internal
    */
@@ -22,8 +27,6 @@ export class ListComponent implements OnInit {
    * @internal
    */
   public sources: IAudio[] = [];
-
-  constructor(private sounds: SoundsService, private cdr: ChangeDetectorRef) {}
 
   /**
    * @internal

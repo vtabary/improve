@@ -1,9 +1,11 @@
-<ng-container *ngIf="item">
+@if (item) {
   <span class="font-medium block p-2">{{ item.emotion }}</span>
   <p class="text-gray-400 text-sm pl-2">
-    <ng-container *ngFor="let category of item.categories; let isLast = last"
-      >{{ category
-      }}<ng-container *ngIf="!isLast">, </ng-container></ng-container
-    >
+    @for (category of item.categories; track category; let isLast = $last) {
+      {{ category }}
+      @if (!isLast) {
+        ,
+      }
+    }
   </p>
-</ng-container>
+}

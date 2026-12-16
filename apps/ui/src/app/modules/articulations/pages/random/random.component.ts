@@ -14,5 +14,6 @@ import { ITEMS_SERVICE, USED_SERVICE } from '../../../shared/public-api';
     { provide: ITEMS_SERVICE, useExisting: ArticulationsService },
     { provide: USED_SERVICE, useExisting: UsedArticulationsService },
   ],
+  standalone: false,
 })
 export class RandomComponent {}

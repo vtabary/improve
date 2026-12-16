@@ -1,13 +1,13 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { DatabaseService } from '../database/database.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UsedArticulationsService {
-  private readonly dbKey = 'improve.used-articulations';
+  private database = inject(DatabaseService);
 
-  constructor(private database: DatabaseService) {}
+  private readonly dbKey = 'improve.used-articulations';
 
   public list(currentClass: string): number[] {
     return this.database.get(this.getDBKey(currentClass)) || [];

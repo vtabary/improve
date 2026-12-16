@@ -16,7 +16,7 @@ jobs:
         uses: nrwl/nx-set-shas@v2
       - uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: '24'
       - run: yarn install
       - run: npx nx build ui --base-href=/improve/
       - name: Deploy 🚀

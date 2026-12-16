@@ -1,4 +1,4 @@
-<ng-container *ngIf="item">
+@if (item) {
   <span class="font-medium block p-2"
     >{{ item.label }}
     <button type="button" class="ui-link" (click)="play$.emit()">
@@ -6,4 +6,4 @@
     </button></span
   >
   <a [href]="item.source" class="text-gray-400 block" target="_blank">Source</a>
-</ng-container>
+}

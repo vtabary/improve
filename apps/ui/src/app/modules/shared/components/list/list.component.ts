@@ -10,6 +10,7 @@ import {
   OnInit,
   SimpleChanges,
   TemplateRef,
+  inject,
 } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
@@ -19,10 +20,13 @@ import { Subject, takeUntil } from 'rxjs';
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ListComponent<T = unknown>
   implements OnInit, OnChanges, OnDestroy
 {
+  private cdr = inject(ChangeDetectorRef);
+
   @ContentChild('item', { read: TemplateRef })
   public itemComponent?: TemplateRef<any>;
 
@@ -45,8 +49,6 @@ export class ListComponent<T = unknown>
 
   private fuse?: Fuse<T>;
   private destroy$ = new Subject();
-
-  constructor(private cdr: ChangeDetectorRef) {}
 
   /**
    * @internal

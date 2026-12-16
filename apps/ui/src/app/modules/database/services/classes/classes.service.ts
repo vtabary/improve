@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DatabaseService } from '../database/database.service';
 
@@ -6,14 +6,14 @@ import { DatabaseService } from '../database/database.service';
   providedIn: 'root',
 })
 export class ClassesService {
+  private database = inject(DatabaseService);
+
   public get change(): Observable<string[]> {
     return this._change.asObservable();
   }
 
   private readonly dbKey = 'improve.classes';
   private _change = new BehaviorSubject(this.list());
-
-  constructor(private database: DatabaseService) {}
 
   public list(): string[] {
     return this.database.get(this.dbKey) || [];

@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  inject,
 } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { CurrentClassService } from '../../modules/database/public-api';
@@ -11,8 +12,11 @@ import { CurrentClassService } from '../../modules/database/public-api';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AppComponent {
+  private cdr = inject(ChangeDetectorRef);
+
   /**
    * @internal
    */
@@ -26,10 +30,9 @@ export class AppComponent {
    */
   public currentClass$: Observable<string>;
 
-  constructor(
-    private cdr: ChangeDetectorRef,
-    currentClassService: CurrentClassService
-  ) {
+  constructor() {
+    const currentClassService = inject(CurrentClassService);
+
     this.currentClass$ = currentClassService.change.pipe(
       map((value) => (value === 'default' ? 'Par défaut' : value))
     );

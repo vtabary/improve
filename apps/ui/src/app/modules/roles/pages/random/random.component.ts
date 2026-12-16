@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   EmotionsService,
   IEmotion,
@@ -12,8 +12,12 @@ import { random } from '../../../shared/helpers/random';
   templateUrl: './random.component.html',
   styleUrls: ['./random.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class RandomComponent {
+  private emotions = inject(EmotionsService);
+  private jobs = inject(JobsService);
+
   /**
    * @internal
    */
@@ -23,7 +27,7 @@ export class RandomComponent {
    */
   public job?: IJob;
 
-  constructor(private emotions: EmotionsService, private jobs: JobsService) {
+  constructor() {
     this.generate();
   }
 

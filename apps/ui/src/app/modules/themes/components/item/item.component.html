@@ -1,4 +1,4 @@
-<ng-container *ngIf="item">
+@if (item) {
   <span
     class="font-medium block p-2"
     [class.line-through]="used"
@@ -8,4 +8,4 @@
   <a [href]="item.source" class="text-gray-400 block text-sm" target="_blank"
     >Source</a
   >
-</ng-container>
+}

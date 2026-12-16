@@ -1,17 +1,17 @@
 <span class="mr-2">
-  <ng-container *ngIf="classes.length > 0; else currentClassDisplay">
+  @if (classes.length > 0) {
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
       <select (change)="onChange()" formControlName="label">
-        <option *ngFor="let label of classes; let i = index" [ngValue]="label">
-          {{ label }}
-        </option>
+        @for (label of classes; track label; let i = $index) {
+          <option [ngValue]="label">
+            {{ label }}
+          </option>
+        }
       </select>
     </form>
-  </ng-container>
-
-  <ng-template #currentClassDisplay>
+  } @else {
     <span>{{ currentClass }}</span>
-  </ng-template>
+  }
 </span>
 
 <a routerLink="/classes/add"

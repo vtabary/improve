@@ -14,22 +14,24 @@
         />
       </form>
       <div class="grow overflow-y-auto overflow-x-hidden">
-        <ul
-          class="divide-y divide-gray-200 mx-2"
-          *ngIf="itemComponent && currentList.length > 0; else noResult"
-        >
-          <li class="py-4 px-2" *ngFor="let item of currentList; index as i">
-            <ng-container
-              *ngTemplateOutlet="
-                itemComponent;
-                context: { item: item, index: i, $implicit: item }
-              "
-            ></ng-container>
-          </li>
-        </ul>
+        @if (itemComponent && currentList.length > 0) {
+          <ul class="divide-y divide-gray-200 mx-2">
+            @for (item of currentList; track item; let i = $index) {
+              <li class="py-4 px-2">
+                <ng-container
+                  *ngTemplateOutlet="
+                    itemComponent;
+                    context: { item: item, index: i, $implicit: item }
+                  "
+                ></ng-container>
+              </li>
+            }
+          </ul>
+        } @else {
+          Aucun résultat
+        }
       </div>
     </div>
-    <ng-template #noResult>Aucun résultat</ng-template>
   </ng-container>
   <ng-container bottomContent>
     <ng-content select="[bottomContent]"></ng-content>

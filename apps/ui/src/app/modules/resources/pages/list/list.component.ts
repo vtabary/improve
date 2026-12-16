@@ -1,5 +1,10 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+
 import {
   DatabaseModule,
   IResource,
@@ -9,12 +14,14 @@ import { SharedModule } from '../../../shared/shared.module';
 
 @Component({
   selector: 'improve-resources-list',
-  standalone: true,
-  imports: [CommonModule, SharedModule, DatabaseModule],
+  imports: [SharedModule, DatabaseModule],
   templateUrl: './list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './list.component.scss',
 })
 export class ListComponent implements OnInit {
+  private resources = inject(ResourcesService);
+
   /**
    * @internal
    */
@@ -23,8 +30,6 @@ export class ListComponent implements OnInit {
    * @internal
    */
   public used: number[] = [];
-
-  constructor(private resources: ResourcesService) {}
 
   public ngOnInit(): void {
     this.list = this.resources.list();

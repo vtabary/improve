@@ -13,7 +13,13 @@ const cypressJsonConfig = {
 };
 export default defineConfig({
   e2e: {
-    ...nxE2EPreset(__dirname),
+    ...nxE2EPreset(__dirname, {
+      webServerCommands: {
+        default: 'npx nx run ui:serve:development',
+        production: 'npx nx run ui:serve:production',
+      },
+    }),
+    baseUrl: 'http://localhost:4200',
     ...cypressJsonConfig,
   },
 });

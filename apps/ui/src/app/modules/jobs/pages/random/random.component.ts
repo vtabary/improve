@@ -8,5 +8,6 @@ import { ITEMS_SERVICE } from '../../../shared/public-api';
   styleUrls: ['./random.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: ITEMS_SERVICE, useExisting: JobsService }],
+  standalone: false,
 })
 export class RandomComponent {}

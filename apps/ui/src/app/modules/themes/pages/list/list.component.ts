@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import {
   ThemesService,
   UsedThemesService,
@@ -11,8 +16,13 @@ import {
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ListComponent implements OnInit {
+  private themes = inject(ThemesService);
+  private usedThemes = inject(UsedThemesService);
+  private currentClass = inject(CurrentClassService);
+
   /**
    * @internal
    */
@@ -21,12 +31,6 @@ export class ListComponent implements OnInit {
    * @internal
    */
   public used: number[] = [];
-
-  constructor(
-    private themes: ThemesService,
-    private usedThemes: UsedThemesService,
-    private currentClass: CurrentClassService
-  ) {}
 
   public ngOnInit(): void {
     this.list = this.themes.list();
