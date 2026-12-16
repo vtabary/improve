@@ -8,9 +8,8 @@ describe('FeatherIconComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FeatherIconComponent ]
-    })
-    .compileComponents();
+      declarations: [FeatherIconComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

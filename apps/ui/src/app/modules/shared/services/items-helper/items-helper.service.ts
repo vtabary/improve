@@ -36,9 +36,14 @@ export class ItemsHelperService<T = unknown> {
 
   public setAsUsed(currentClass: string, index: number): void {
     const unused = this.getCachedUnused(currentClass);
+    const position = unused.indexOf(index);
+    if (position === -1) {
+      // Already used, or no item left to pick
+      return;
+    }
 
-    // Manually remove the index to unused list
-    unused.slice(unused.indexOf(index), 1);
+    // Remove the index from the unused list
+    unused.splice(position, 1);
     this.setCachedUnused(currentClass, unused);
 
     // Add the index to unused list in local database

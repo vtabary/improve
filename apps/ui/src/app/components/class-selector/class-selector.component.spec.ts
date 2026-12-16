@@ -8,9 +8,8 @@ describe('ClassSelectorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClassSelectorComponent ]
-    })
-    .compileComponents();
+      declarations: [ClassSelectorComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

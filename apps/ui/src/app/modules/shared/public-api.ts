@@ -5,9 +5,9 @@ export { LayoutComponent } from './components/layout/layout.component';
 export { LayoutWithButtonsComponent } from './components/layout-with-buttons/layout-with-buttons.component';
 
 export {
-  IItemsService,
+  type IItemsService,
   ITEMS_SERVICE,
   USED_SERVICE,
-  IUsedService,
+  type IUsedService,
   ItemsHelperService,
 } from './services/items-helper/items-helper.service';

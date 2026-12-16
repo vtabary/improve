@@ -8,9 +8,8 @@ describe('LayoutWithButtonsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LayoutWithButtonsComponent ]
-    })
-    .compileComponents();
+      declarations: [LayoutWithButtonsComponent],
+    }).compileComponents();
   });
 
   beforeEach(() => {

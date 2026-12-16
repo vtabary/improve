@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ThemesService } from './themes.service';
+import { ClassesService } from './classes.service';
 
-describe('ThemesService', () => {
-  let service: ThemesService;
+describe('ClassesService', () => {
+  let service: ClassesService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ThemesService);
+    service = TestBed.inject(ClassesService);
   });
 
   it('should be created', () => {

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: '24'
-      - run: yarn install
+      - run: npm ci
       - run: npx nx build ui --base-href=/improve/
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

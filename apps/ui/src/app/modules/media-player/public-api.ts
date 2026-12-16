@@ -2,5 +2,5 @@ export { MediaPlayerModule } from './media-player.module';
 
 export {
   AudioPlayerComponent,
-  IAudio,
+  type IAudio,
 } from './components/audio-player/audio-player.component';

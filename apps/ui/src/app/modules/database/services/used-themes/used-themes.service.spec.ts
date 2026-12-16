@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ThemesService } from './themes.service';
+import { UsedThemesService } from './used-themes.service';
 
-describe('ThemesService', () => {
-  let service: ThemesService;
+describe('UsedThemesService', () => {
+  let service: UsedThemesService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ThemesService);
+    service = TestBed.inject(UsedThemesService);
   });
 
   it('should be created', () => {
